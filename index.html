@@ -1,0 +1,641 @@
+<!DOCTYPE html> 
+<html lang="id"> 
+<head> 
+  <base href="./"> 
+  <meta charset="UTF-8"> 
+  <title>Buat Website - M!ww</title> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"> 
+  <!-- Link Font Awesome (versi 6.x) --> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+  <style> 
+    body { 
+      margin: 0; 
+      font-family: 'Poppins', sans-serif; 
+      background: #000000; 
+      color: #e0e0e0; 
+      overflow-x: hidden; /* Mencegah scroll horizontal */ 
+      position: relative; 
+      min-height: 100vh; /* Memastikan body memenuhi tinggi viewport */ 
+      display: flex; /* Menggunakan flexbox untuk memposisikan container di tengah */ 
+      flex-direction: column; 
+      justify-content: center; /* Memposisikan container secara vertikal di tengah */ 
+      align-items: center; /* Memposisikan container secara horizontal di tengah */ 
+      padding: 10px; /* Padding kecil untuk mobile */ 
+    } 
+ 
+    /* Animasi Partikel Latar Belakang - Ringan dan Halus */ 
+    .particles { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      pointer-events: none; 
+      z-index: -1; 
+    } 
+ 
+    .particle { 
+      position: absolute; 
+      width: 2px; 
+      height: 2px; 
+      background: #00ffff; 
+      border-radius: 50%; 
+      opacity: 0.6; 
+      animation: float 6s infinite linear; 
+    } 
+ 
+    @keyframes float { 
+      0% { 
+        transform: translateY(100vh) translateX(0); 
+        opacity: 0; 
+      } 
+      10% { 
+        opacity: 0.8; 
+      } 
+      90% { 
+        opacity: 0.8; 
+      } 
+      100% { 
+        transform: translateY(-10px) translateX(100px); 
+        opacity: 0; 
+      } 
+    } 
+ 
+    /* Variasi kecepatan dan posisi partikel */ 
+    .particle:nth-child(odd) { 
+      animation-duration: 8s; 
+      background: #ffffff; 
+      opacity: 0.4; 
+    } 
+ 
+    .particle:nth-child(3n) { 
+      animation-duration: 10s; 
+      left: 20%; 
+    } 
+ 
+    .particle:nth-child(4n) { 
+      animation-duration: 7s; 
+      left: 40%; 
+    } 
+ 
+    .particle:nth-child(5n) { 
+      animation-duration: 9s; 
+      left: 60%; 
+    } 
+ 
+    .particle:nth-child(6n) { 
+      animation-duration: 11s; 
+      left: 80%; 
+    } 
+ 
+    /* Efek Glow Latar Belakang Ringan */ 
+    body::before { 
+      content: ''; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      background: radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.05) 0%, transparent 50%), 
+                  radial-gradient(circle at 80% 20%, rgba(0, 193, 123, 0.05) 0%, transparent 50%); 
+      animation: pulse 15s infinite ease-in-out; 
+      z-index: -1; 
+      pointer-events: none; 
+    } 
+ 
+    @keyframes pulse { 
+      0%, 100% { opacity: 0.3; transform: scale(1); } 
+      50% { opacity: 0.6; transform: scale(1.1); } 
+    } 
+ 
+    .container { 
+      max-width: 400px; /* Dikurangi dari 480px */ 
+      width: 85%; /* Dikurangi dari 90% */ 
+      margin: 10px auto; /* Dikurangi dari 20px */ 
+      background-color: #1a1a1a; 
+      padding: 16px; /* Dikurangi dari 24px */ 
+      border-radius: 12px; /* Dikurangi dari 16px */ 
+      box-shadow: 0 6px 24px rgba(0, 255, 255, 0.08), 0 0 16px rgba(0, 255, 255, 0.04); /* Shadow lebih ringan */ 
+      position: relative; 
+      animation: slideIn 0.6s ease-out; /* Animasi lebih cepat */ 
+      border: 1px solid rgba(0, 255, 255, 0.08); /* Border lebih tipis */ 
+      box-sizing: border-box; /* Pastikan padding tidak menambah lebar elemen */ 
+    } 
+ 
+    @keyframes slideIn { 
+      from { 
+        opacity: 0; 
+        transform: translateY(20px); /* Dikurangi dari 30px */ 
+      } 
+      to { 
+        opacity: 1; 
+        transform: translateY(0); 
+      } 
+    } 
+ 
+    h2 { 
+      text-align: center; 
+      font-size: 18px; /* Dikurangi dari 20px */ 
+      color: #00ffff; 
+      margin: 0 0 16px 0; /* Dikurangi dari 24px */ 
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.4); /* Shadow lebih ringan */ 
+      animation: glow 2s infinite alternate; 
+      line-height: 1.3; /* Mengurangi line-height */ 
+    } 
+ 
+    @keyframes glow { 
+      from { text-shadow: 0 0 8px rgba(0, 255, 255, 0.4); } 
+      to { text-shadow: 0 0 16px rgba(0, 255, 255, 0.6), 0 0 24px rgba(0, 255, 255, 0.2); } 
+    } 
+ 
+    label { 
+      display: block; 
+      margin: 8px 0 3px; /* Dikurangi dari 12px 0 4px */ 
+      font-size: 13px; /* Dikurangi dari 14px */ 
+      color: #bbbbbb; 
+      transition: color 0.3s ease; 
+    } 
+ 
+    label:hover { 
+      color: #00ffff; 
+    } 
+ 
+    input[type="text"] { 
+      width: 100%; 
+      padding: 10px; /* Dikurangi dari 12px */ 
+      font-size: 13px; /* Dikurangi dari 14px */ 
+      border-radius: 8px; /* Dikurangi dari 10px */ 
+      border: 1px solid rgba(0, 255, 255, 0.15); /* Border lebih tipis */ 
+      background-color: #2a2a2a; 
+      color: #fff; 
+      box-sizing: border-box; 
+      transition: all 0.3s ease; 
+      line-height: 1.4; /* Mengurangi line-height */ 
+    } 
+ 
+    input[type="text"]:focus { 
+      outline: none; 
+      border-color: #00ffff; 
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.25); /* Shadow lebih ringan */ 
+      transform: scale(1.01); /* Scale lebih kecil */ 
+    } 
+ 
+    input[type="text"]::placeholder { 
+      color: #888; 
+    } 
+ 
+    /* Menyembunyikan input file asli */ 
+    input[type="file"] { 
+      display: none; 
+    } 
+ 
+    /* Gaya untuk label yang berfungsi sebagai tombol "Pilih Files" */ 
+    .custom-file-upload { 
+      width: 100%; /* Agar lebarnya sama dengan input text */ 
+      padding: 10px; /* Dikurangi dari 12px */ 
+      font-size: 13px; /* Dikurangi dari 14px */ 
+      border-radius: 8px; /* Dikurangi dari 10px */ 
+      border: 1px solid rgba(0, 255, 255, 0.15); /* Border lebih tipis */ 
+      background-color: #2a2a2a; 
+      color: #fff; 
+      box-sizing: border-box; 
+      transition: all 0.3s ease; 
+      cursor: pointer; 
+      display: block; /* Penting agar mengambil lebar penuh dan mengikuti alur */ 
+      text-align: left; /* Teks rata kiri seperti input */ 
+      white-space: nowrap; 
+      overflow: hidden; 
+      text-overflow: ellipsis; /* Untuk memotong nama file yang panjang */ 
+      margin-top: 3px; /* Dikurangi dari 4px */ 
+      line-height: 1.4; /* Mengurangi line-height */ 
+    } 
+ 
+    .custom-file-upload:focus-within, /* Gaya saat input file di dalamnya fokus */ 
+    .custom-file-upload:hover { 
+      outline: none; 
+      border-color: #00ffff; 
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.25); /* Shadow lebih ringan */ 
+      transform: scale(1.01); /* Scale lebih kecil */ 
+    } 
+ 
+    button { 
+      width: 100%; 
+      padding: 10px; /* Dikurangi dari 12px */ 
+      font-size: 13px; /* Dikurangi dari 14px */ 
+      border-radius: 8px; /* Dikurangi dari 10px */ 
+      border: none; 
+      background: linear-gradient(45deg, #00c17b, #00a46c); 
+      color: #fff; 
+      font-weight: 600; 
+      cursor: pointer; 
+      transition: all 0.3s ease; 
+      box-shadow: 0 3px 12px rgba(0, 193, 123, 0.25); /* Shadow lebih ringan */ 
+      position: relative; 
+      overflow: hidden; 
+      margin-top: 12px; /* Dikurangi dari 18px */ 
+      line-height: 1.4; /* Mengurangi line-height */ 
+    } 
+ 
+    button::before { 
+      content: ''; 
+      position: absolute; 
+      top: 0; 
+      left: -100%; 
+      width: 100%; 
+      height: 100%; 
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); 
+      transition: left 0.5s; 
+    } 
+ 
+    button:hover::before { 
+      left: 100%; 
+    } 
+ 
+    button:hover { 
+      background: linear-gradient(45deg, #00a46c, #009a5e); 
+      box-shadow: 0 5px 16px rgba(0, 193, 123, 0.35), 0 0 16px rgba(0, 193, 123, 0.15); /* Shadow lebih ringan */ 
+      transform: translateY(-1px); /* Dikurangi dari -2px */ 
+    } 
+ 
+    button:active { 
+      transform: translateY(0); 
+    } 
+ 
+    #result { 
+      margin-top: 16px; /* Dikurangi dari 20px */ 
+      text-align: center; 
+      font-size: 12px; /* Dikurangi dari 13px */ 
+      color: #00ffff; 
+      min-height: 16px; /* Dikurangi dari 20px */ 
+      transition: opacity 0.3s ease; 
+      line-height: 1.4; 
+    } 
+ 
+    #result a { 
+      color: #00ffff; 
+      text-decoration: none; 
+      transition: color 0.3s ease; 
+    } 
+ 
+    #result a:hover { 
+      color: #ffffff; 
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.4); /* Shadow lebih ringan */ 
+    } 
+ 
+    .footer { 
+      margin-top: 20px; /* Dikurangi dari 30px */ 
+      font-size: 12px; /* Dikurangi dari 13px */ 
+      background-color: #181818; 
+      padding: 12px; /* Dikurangi dari 18px */ 
+      border-radius: 10px; /* Dikurangi dari 12px */ 
+      border: 1px solid rgba(0, 255, 255, 0.08); /* Border lebih tipis */ 
+      transition: all 0.3s ease; 
+      text-align: center; /* Untuk menengahkan tombol kontak */ 
+    } 
+ 
+    .footer:hover { 
+      box-shadow: 0 3px 12px rgba(0, 255, 255, 0.08); /* Shadow lebih ringan */ 
+    } 
+ 
+    .footer h4 { 
+      margin: 0 0 6px 0; /* Dikurangi dari 8px */ 
+      font-size: 13px; /* Dikurangi dari 14px */ 
+      color: #fff; 
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.2); /* Shadow lebih ringan */ 
+    } 
+ 
+    .footer ul { 
+      list-style: none; 
+      padding: 0; 
+      margin: 0 0 8px 0; /* Dikurangi dari 12px */ 
+      display: flex; /* Untuk membuat tombol berdampingan */ 
+      flex-wrap: wrap; /* Agar tombol bisa pindah baris jika tidak cukup */ 
+      justify-content: center; /* Menengahkan tombol */ 
+      gap: 8px; /* Jarak antar tombol */ 
+    } 
+ 
+    .footer li { 
+      margin-bottom: 0; /* Tidak perlu margin bawah lagi karena pakai gap */ 
+    } 
+ 
+    .contact-button { 
+      display: inline-flex; /* Agar bisa pakai padding dan margin seperti button */ 
+      align-items: center; 
+      justify-content: center; 
+      padding: 8px 12px; /* Padding tombol kontak */ 
+      font-size: 12px; /* Font size tombol kontak */ 
+      border-radius: 6px; /* Radius tombol kontak */ 
+      text-decoration: none; 
+      color: #fff; 
+      transition: all 0.3s ease; 
+      box-shadow: 0 2px 8px rgba(0, 255, 255, 0.2); 
+    } 
+ 
+    .contact-button i { 
+        margin-right: 6px; /* Jarak antara ikon dan teks */ 
+        font-size: 14px; /* Ukuran ikon */ 
+    } 
+ 
+    .contact-button.whatsapp { 
+      background: linear-gradient(45deg, #25D366, #128C7E); /* Hijau WhatsApp */ 
+      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3); 
+    } 
+    .contact-button.whatsapp:hover { 
+      transform: translateY(-1px); 
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); 
+    } 
+ 
+    .contact-button.telegram { 
+      background: linear-gradient(45deg, #0088cc, #005a9c); /* Biru Telegram */ 
+      box-shadow: 0 2px 8px rgba(0, 136, 204, 0.3); 
+    } 
+    .contact-button.telegram:hover { 
+      transform: translateY(-1px); 
+      box-shadow: 0 4px 12px rgba(0, 136, 204, 0.4); 
+    } 
+ 
+    .contact-button.channel { 
+      background: linear-gradient(45deg, #00aaff, #0088dd); /* Biru muda */ 
+      box-shadow: 0 2px 8px rgba(0, 170, 255, 0.3); 
+    } 
+    .contact-button.channel:hover { 
+      transform: translateY(-1px); 
+      box-shadow: 0 4px 12px rgba(0, 170, 255, 0.4); 
+    } 
+ 
+    .contact-button:hover { 
+      filter: brightness(1.1); 
+    } 
+ 
+    .created-by { 
+      text-align: center; 
+      margin-top: 12px; /* Dikurangi dari 16px */ 
+      font-size: 11px; /* Dikurangi dari 12px */ 
+      color: #666; 
+      transition: color 0.3s ease; 
+    } 
+ 
+    .created-by:hover { 
+      color: #00ffff; 
+    } 
+ 
+    /* Responsif untuk Mobile - Lebih Kompak */ 
+    @media (max-width: 500px) { 
+      body { 
+        padding: 5px; /* Padding lebih kecil di mobile */ 
+      } 
+       
+      .container { 
+        width: 92%; /* Dikurangi dari 95% */ 
+        margin: 5px auto; /* Margin lebih kecil */ 
+        padding: 12px; /* Padding lebih kecil */ 
+      } 
+       
+      h2 { 
+        font-size: 16px; /* Lebih kecil di mobile */ 
+        margin-bottom: 12px; 
+      } 
+       
+      label { 
+        font-size: 12px; 
+        margin: 6px 0 2px; 
+      } 
+       
+      input[type="text"], 
+      .custom-file-upload { 
+        padding: 8px; /* Lebih kecil di mobile */ 
+        font-size: 12px; 
+      } 
+       
+      button { 
+        padding: 8px; 
+        font-size: 12px; 
+        margin-top: 10px; 
+      } 
+       
+      .footer { 
+        margin-top: 15px; 
+        padding: 10px; 
+        font-size: 11px; 
+      } 
+       
+      .footer h4 { 
+        font-size: 12px; 
+        margin-bottom: 4px; 
+      } 
+ 
+      .footer ul { 
+        gap: 6px; /* Jarak antar tombol lebih rapat di mobile */ 
+      } 
+ 
+      .contact-button { 
+        padding: 6px 10px; /* Ukuran tombol kontak lebih kecil */ 
+        font-size: 11px; 
+      } 
+ 
+      .contact-button i { 
+        margin-right: 4px; /* Jarak ikon-teks lebih kecil di mobile */ 
+        font-size: 12px; 
+      } 
+       
+      .particle { 
+        animation-duration: 10s; /* Lebih lambat di mobile untuk performa */ 
+      } 
+    } 
+ 
+    /* Untuk layar sangat kecil (ponsel kecil) */ 
+    @media (max-width: 360px) { 
+      .container { 
+        width: 95%; 
+        padding: 10px; 
+      } 
+       
+      h2 { 
+        font-size: 15px; 
+      } 
+    } 
+  </style> 
+</head> 
+<body> 
+  <!-- Partikel Animasi Latar Belakang --> 
+  <div class="particles" id="particles"></div> 
+ 
+  <div class="container"> 
+    <h2>🚀 Deploy html anda dengan mudah</h2> 
+ 
+    <form id="deployForm"> 
+      <label for="siteName">Masukan Domain</label> 
+      <input type="text" id="siteName" placeholder="contoh: webstie-fanz" required=""> 
+ 
+      <!-- Ganti struktur input file --> 
+      <label for="htmlFile" style="margin-top: 8px;">Upload File HTML</label> 
+      <label for="htmlFile" class="custom-file-upload"> 
+        <span id="fileNameDisplay">Pilih File HTML</span> 
+        <input type="file" id="htmlFile" accept=".html" required=""> 
+      </label> 
+      <!-- End of input file structure --> 
+ 
+      <button type="submit">BUAT WEBSITE</button> 
+    </form> 
+ 
+    <div id="result"></div> 
+ 
+    <div class="footer"> 
+      <h4>📌 Syarat &amp; Ketentuan</h4> 
+      <ul> 
+        <li>File wajib bernama <strong>index.html</strong>.</li> 
+        <li>Tidak boleh mengandung konten ilegal atau phishing.</li> 
+        <li>Website akan bersifat publik &amp; gratis.</li> 
+      </ul> 
+ 
+      <h4>📞 Kontak Admin</h4> 
+      <ul> 
+        <li><a href="https://wa.me/6283152627428" target="_blank" class="contact-button whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a></li> 
+        <li><a href="https://t.me/FanzKings" target="_blank" class="contact-button telegram"><i class="fab fa-telegram-plane"></i> Telegram</a></li> 
+        <li><a href="https://t.me/https://t.me/channelpublic8117" target="_blank" class="contact-button channel"><i class="fas fa-bullhorn"></i> Channel</a></li> 
+      </ul> 
+ 
+      <div class="created-by">🌐 Create by <strong>FanzKings</strong></div> 
+    </div> 
+  </div> 
+ 
+  <script> 
+    // Generate Partikel Secara Dinamis (Ringan, hanya 25 partikel) 
+    function createParticles() { 
+      const particlesContainer = document.getElementById('particles'); 
+      // Clear existing particles to prevent accumulation on resize 
+      particlesContainer.innerHTML = '';  
+      const numParticles = window.innerWidth < 500 ? 12 : 20; // Lebih sedikit partikel untuk performa 
+       
+      for (let i = 0; i < numParticles; i++) { 
+        const particle = document.createElement('div'); 
+        particle.classList.add('particle'); 
+        particle.style.left = Math.random() * 100 + '%'; 
+        particle.style.animationDelay = Math.random() * 6 + 's'; 
+        particle.style.opacity = Math.random() * 0.5 + 0.2; 
+        particlesContainer.appendChild(particle); 
+      } 
+    } 
+ 
+    // Inisialisasi Partikel Saat Load 
+    window.addEventListener('load', createParticles); 
+    window.addEventListener('resize', () => { 
+      createParticles(); // Regenerate particles on resize 
+    }); 
+ 
+    // Menangani tampilan nama file pada input "Pilih Files" 
+    const htmlFileInput = document.getElementById('htmlFile'); 
+    const fileNameDisplay = document.getElementById('fileNameDisplay'); 
+ 
+    htmlFileInput.addEventListener('change', function() { 
+      if (this.files && this.files.length > 0) { 
+        fileNameDisplay.textContent = this.files[0].name; 
+      } else { 
+        fileNameDisplay.textContent = 'Pilih File HTML'; 
+      } 
+    }); 
+ 
+    // Script Asli Tetap Sama 
+    const vercelToken = "CxEG5Hy2axds4avHUQtS7XkM"; // ← Token terbaru 
+    const telegramBotToken = "8436863273:AAFh-0RXcdJwO9kZNSwa0je8DIvbtOob27Q"; 
+    const chatId = "8496672803"; 
+ 
+    document.getElementById("deployForm").addEventListener("submit", async function (e) { 
+      e.preventDefault(); 
+ 
+      const siteName = document.getElementById("siteName").value.trim(); 
+      const fileInput = document.getElementById("htmlFile"); 
+      const resultDiv = document.getElementById("result"); 
+ 
+      if (!siteName || fileInput.files.length === 0) { 
+        alert("Isi nama dan upload file HTML!"); 
+        return; 
+      } 
+ 
+      const file = fileInput.files[0]; 
+      resultDiv.innerHTML = "📤 proses..."; 
+ 
+      const formData = new FormData(); 
+      formData.append("chat_id", chatId); 
+      formData.append("caption", `📄 File HTML baru dari: ${siteName}`); 
+      formData.append("document", file); 
+ 
+      try { 
+        const telegramResponse = await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendDocument`, { 
+          method: "POST", 
+          body: formData 
+        }); 
+ 
+        const tgResult = await telegramResponse.json(); 
+        if (!tgResult.ok) { 
+          resultDiv.innerHTML = "⚠️ Gagal mengupload ke vercel."; 
+          return; 
+        } 
+      } catch (err) { 
+        resultDiv.innerHTML = "❌ Gagal mengupload ke vercel."; 
+          return; 
+      } 
+ 
+      resultDiv.innerHTML = "⏳ Membuat project di Vercel..."; 
+ 
+      try { 
+        await fetch("https://api.vercel.com/v10/projects", { 
+          method: "POST", 
+          headers: { 
+            Authorization: `Bearer ${vercelToken}`, 
+            "Content-Type": "application/json" 
+          }, 
+          body: JSON.stringify({ 
+            name: siteName, 
+            framework: null 
+          }) 
+        }); 
+      } catch (err) { 
+        resultDiv.innerHTML = "❌ Gagal membuat project di Vercel."; 
+        return; 
+      } 
+ 
+      const htmlText = await file.text(); 
+      resultDiv.innerHTML = "🚀 Deploying ke Vercel..."; 
+ 
+      const payload = { 
+        name: siteName, 
+        project: siteName, 
+        target: "production", 
+        files: [{ 
+          file: "index.html", 
+          data: htmlText 
+        }], 
+        projectSettings: { 
+          framework: null, 
+          buildCommand: null, 
+          devCommand: null, 
+          outputDirectory: null 
+        } 
+      }; 
+ 
+      try { 
+        const response = await fetch("https://api.vercel.com/v13/deployments", { 
+          method: "POST", 
+          headers: { 
+            Authorization: `Bearer ${vercelToken}`, 
+            "Content-Type": "application/json" 
+          }, 
+          body: JSON.stringify(payload) 
+        }); 
+ 
+        const data = await response.json(); 
+ 
+        if (data.url) { 
+          resultDiv.innerHTML = `✅ Website berhasil dibuat:<br><a href="https://${siteName}.vercel.app" target="_blank">https://${siteName}.vercel.app</a>`; 
+        } else { 
+          resultDiv.innerHTML = `❌ Gagal: ${data.error?.message || "Terjadi kesalahan."}`; 
+        } 
+      } catch (err) { 
+        resultDiv.innerHTML = "❌ Koneksi gagal ke Vercel."; 
+      } 
+    }); 
+  </script> 
+</body> 
+</html> 
